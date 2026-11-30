@@ -1,16 +1,16 @@
 {
-  "slug": "meu-jogo",
-  "title": "Nome do meu jogo",
-  "author": "Seu nome",
-  "authorClass": "Sua turma",
-  "discipline": "Matemática",
-  "grades": ["6º", "7º"],
-  "tags": ["palavra-chave", "outra-palavra"],
-  "description": "Uma frase curta que explica o que o jogo ensina.",
-  "instructions": "Como jogar, em uma ou duas frases.",
-  "duration": 5,
+  "slug": "desafio-numerico-da-africa",
+  "title": "Desafio Numérico da África",
+  "author": "Isadora Cristine Ferreira Pires Palomar",
+  "authorClass": "8B",
+  "discipline": "Educação Digital",
+  "grades": ["6º ano", "7º ano", "8º ano", "9º ano"],
+  "tags": ["matemática", "soma", "cálculo mental", "savana", "cobrinha"],
+  "description": "Guie a serpente pela savana africana e coma os frutos numerados até atingir a soma exata de cada rodada sem ultrapassar a meta.",
+  "instructions": "Use as setas do teclado (ou os botões na tela) para guiar a serpente. Coma os frutos para somar o valor exato da Meta da Soma. Se passar do valor da meta, você perde a rodada!",
+  "duration": "3 min",
   "version": "1.0.0",
   "entry": "index.html",
   "cover": "cover.svg",
-  "createdAt": "2026-11-02"
+  "createdAt": "2026-11-30"
 }

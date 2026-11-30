@@ -1,48 +1,89 @@
-<!doctype html>
-<html lang="pt-BR" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app">
-      <header class="top">
-        <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
-        </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
-      </header>
-
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
-        </div>
-
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
-        </div>
-      </main>
-
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
-    </div>
-
-    <div id="result" class="overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
-        <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desafio Numérico da África</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container" id="app">
+    <!-- Cabeçalho do jogo -->
+    <header class="cabecalho">
+      <div class="titulo-area">
+        <h1>Desafio Numérico da África</h1>
+        <p class="subtitulo">Guie a serpente pela savana e some os frutos até atingir a meta exata!</p>
       </div>
-    </div>
+      <div class="botoes-topo">
+        <button id="btn-tema" class="btn-secundario" type="button" aria-label="Alternar tema claro ou escuro">
+          Tema
+        </button>
+        <button id="btn-tela-cheia" class="btn-secundario" type="button" aria-label="Alternar tela cheia">
+          Tela cheia
+        </button>
+      </div>
+    </header>
 
-    <script src="game.js"></script>
-  </body>
+    <!-- Painel de informações da partida -->
+    <section class="painel-status" aria-label="Informações da rodada">
+      <div class="cartao-info">
+        <span class="rotulo">Rodada</span>
+        <strong id="texto-rodada">1 / 6</strong>
+      </div>
+      <div class="cartao-info destaque-meta">
+        <span class="rotulo">Meta da Soma</span>
+        <strong id="texto-meta">10</strong>
+      </div>
+      <div class="cartao-info destaque-atual">
+        <span class="rotulo">Sua Soma</span>
+        <strong id="texto-soma-atual">0</strong>
+      </div>
+      <div class="cartao-info">
+        <span class="rotulo">Pontos</span>
+        <strong id="texto-pontos">0</strong>
+      </div>
+    </section>
+
+    <!-- Área principal do tabuleiro -->
+    <section class="area-jogo">
+      <div class="moldura-canvas">
+        <canvas id="tabuleiro" width="400" height="400" aria-label="Tabuleiro da savana africana"></canvas>
+
+        <!-- Tela inicial sobreposta -->
+        <div id="tela-inicio" class="sobreposicao ativa">
+          <h2>Bem-vindo à Savana!</h2>
+          <p>Coma os frutos numerados para somar exatamente o valor da <strong>Meta</strong>.</p>
+          <p>Cuidado: se a sua soma passar da meta, você perde a rodada! A serpente atravessa as bordas da savana.</p>
+          <button id="btn-iniciar" class="btn-principal" type="button">Começar Aventura</button>
+        </div>
+
+        <!-- Tela final sobreposta -->
+        <div id="tela-fim" class="sobreposicao">
+          <h2 id="titulo-fim">Fim da Jornada!</h2>
+          <p id="resumo-fim">Você completou o desafio.</p>
+          <button id="btn-reiniciar" class="btn-principal" type="button">Jogar Novamente</button>
+        </div>
+      </div>
+
+      <!-- Caixa de explicação matemática a cada acerto ou erro -->
+      <div id="caixa-feedback" class="feedback neutro" role="status" aria-live="polite">
+        Use as setas do teclado ou os botões abaixo para mover a serpente.
+      </div>
+    </section>
+
+    <!-- Controles táteis para celular e tablet (mínimo 44px) -->
+    <section class="controles-mobile" aria-label="Controles de direção">
+      <div class="linha-controle">
+        <button class="btn-direcao" data-direcao="CIMA" type="button" aria-label="Mover para cima">▲</button>
+      </div>
+      <div class="linha-controle">
+        <button class="btn-direcao" data-direcao="ESQUERDA" type="button" aria-label="Mover para esquerda">◀</button>
+        <button class="btn-direcao" data-direcao="BAIXO" type="button" aria-label="Mover para baixo">▼</button>
+        <button class="btn-direcao" data-direcao="DIREITA" type="button" aria-label="Mover para direita">▶</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
 </html>
